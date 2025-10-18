@@ -29,7 +29,7 @@ public class RegistrationTest {
         String browser = ConfigReaderForSelectingBrowser.getBrowser();
         driver = driversCreating.getWebDriver(browser);
         registration = new Registration(driver);
-        driver.get("https://stellarburgers.nomoreparties.site/register");
+        driver.get("https://stellarburgers.education-services.ru/register");
     }
 
     @Test
@@ -71,7 +71,7 @@ public class RegistrationTest {
         Response response = given()
                 .header("Content-type", "application/json")
                 .body(authorizationData)
-                .post("https://stellarburgers.nomoreparties.site/api/auth/login");
+                .post("https://stellarburgers.education-services.ru/api/auth/login");
         return response;
     }
 
@@ -87,7 +87,7 @@ public class RegistrationTest {
             given()
                     .header("Content-type", "application/json")
                     .header("Authorization", accessToken)
-                    .delete("https://stellarburgers.nomoreparties.site/api/auth/user");
+                    .delete("https://stellarburgers.education-services.ru/api/auth/user");
         }
         // Если логин не успешен, ничего не делаем
     }

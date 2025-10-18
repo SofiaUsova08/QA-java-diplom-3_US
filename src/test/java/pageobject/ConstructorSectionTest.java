@@ -43,7 +43,7 @@ class ConstructorSectionTest {
         login = new Login(driver);
         checkoutButton = login.getCheckoutButton();
         waitHelper = new WaitHelper(driver);
-        driver.get("https://stellarburgers.nomoreparties.site");
+        driver.get("https://stellarburgers.education-services.ru");
     }
 
 
@@ -124,7 +124,7 @@ class ConstructorSectionTest {
         Response response = given()
                 .header("Content-type", "application/json")
                 .body(userData)
-                .post("https://stellarburgers.nomoreparties.site/api/auth/register");
+                .post("https://stellarburgers.education-services.ru/api/auth/register");
         return response;
     }
 
@@ -140,7 +140,7 @@ class ConstructorSectionTest {
         Response response = given()
                 .header("Content-type", "application/json")
                 .body(authorizationData)
-                .post("https://stellarburgers.nomoreparties.site/api/auth/login");
+                .post("https://stellarburgers.education-services.ru/api/auth/login");
         return response;
     }
 
@@ -156,7 +156,7 @@ class ConstructorSectionTest {
             given()
                     .header("Content-type", "application/json")
                     .header("Authorization", accessToken)
-                    .delete("https://stellarburgers.nomoreparties.site/api/auth/user");
+                    .delete("https://stellarburgers.education-services.ru/api/auth/user");
         }
         // Если логин не успешен, ничего не делаем
     }

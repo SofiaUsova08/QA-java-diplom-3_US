@@ -44,7 +44,7 @@ class NavigationInsidePersonalAccountTest {
         waitHelper = new WaitHelper(driver);
         navigation = new NavigationInsidePersonalAccount(driver);
         profileButton = navigation.getProfile();
-        driver.get("https://stellarburgers.nomoreparties.site");
+        driver.get("https://stellarburgers.education-services.ru");
     }
 
 
@@ -135,7 +135,7 @@ class NavigationInsidePersonalAccountTest {
         Response response = given()
                 .header("Content-type", "application/json")
                 .body(userData)
-                .post("https://stellarburgers.nomoreparties.site/api/auth/register");
+                .post("https://stellarburgers.education-services.ru/api/auth/register");
         return response;
     }
 
@@ -151,7 +151,7 @@ class NavigationInsidePersonalAccountTest {
         Response response = given()
                 .header("Content-type", "application/json")
                 .body(authorizationData)
-                .post("https://stellarburgers.nomoreparties.site/api/auth/login");
+                .post("https://stellarburgers.education-services.ru/api/auth/login");
         return response;
     }
 
@@ -167,7 +167,7 @@ class NavigationInsidePersonalAccountTest {
             given()
                     .header("Content-type", "application/json")
                     .header("Authorization", accessToken)
-                    .delete("https://stellarburgers.nomoreparties.site/api/auth/user");
+                    .delete("https://stellarburgers.education-services.ru/api/auth/user");
         }
         // Если логин не успешен, ничего не делаем
     }
