@@ -51,21 +51,17 @@ class ConstructorSectionTest {
     @Test
     @Description("Тест для проверки перехода пользователя в раздел Булки")
     public void shouldNavigateToBunsSection(){
-        //авторизуемся
+        // авторизуемся
         goToPersonalAccount();
-        //сначало переходим в другой раздел, например Начинки
-        constructorSection.toppingsClick();
-        //Ждем появления ингридиента Мясо бессмертных моллюсков Protostomia (поможет определить что мы в разделе начинки)
-        By meatOfImmortalShellfishProtostomia = constructorSection.getMeatOfImmortalShellfishProtostomia();
-        waitHelper.waitForElementToBeVisibility(meatOfImmortalShellfishProtostomia);
-        //затем переходим в раздел Булки
+        // Сначала переходим в другой раздел (например, Соусы), чтобы убедиться, что мы НЕ в разделе Булки
+        constructorSection.saucesClick();
+        // Ждем, пока станет активным раздел Соусы
+        waitHelper.waitForElementToBeVisibility(constructorSection.getSpikedSauceAntarianFlatWalker());
+        assertTrue(constructorSection.isSaucesTabActive(), "Раздел Соусы не стал активным!");
+        // Затем переходим в раздел Булки
         constructorSection.bunsClick();
-        //Получаем из класса геттером ингридиент Краторная булка N-200i
-        By kratornayaBun = constructorSection.getKratornayaBun();
-        //Проверяем что мы перешли в раздел при помощи переменной которая определяет виден ли ингридиент Краторная булка N-200i
-        boolean isKratornayaBunDisplayed = driver.findElement(kratornayaBun).isDisplayed();
-
-        assertTrue(isKratornayaBunDisplayed, "Ингридиент 'Краторная булка N-200i' не отображается после перехода в раздел Булки!");
+        // Проверяем, что раздел Булки стал активным
+        assertTrue(constructorSection.isBunsTabActive(), "Раздел Булки не стал активным после клика!");
     }
 
     @Test
@@ -73,31 +69,31 @@ class ConstructorSectionTest {
     public void shouldNavigateToSaucesSection(){
         // авторизуемся
         goToPersonalAccount();
-        // Переходим в раздел Соусы
+        // Сначала переходим в другой раздел (например, Начинки), чтобы убедиться, что мы НЕ в разделе Соусы
+        constructorSection.toppingsClick();
+        // Ждем, пока станет активным раздел Начинки
+        waitHelper.waitForElementToBeVisibility(constructorSection.getMeatOfImmortalShellfishProtostomia());
+        assertTrue(constructorSection.isToppingsTabActive(), "Раздел Начинки не стал активным!");
+        // Теперь переходим в раздел Соусы
         constructorSection.saucesClick();
-        //Получаем из класса геттером ингридиент Соус с шипами Антарианского плоскоходца
-        By spikedSauceAntarianFlatWalker = constructorSection.getSpikedSauceAntarianFlatWalker();
-        //Проверяем что мы перешли в раздел при помощи переменной которая определяет виден ли ингридиент
-        boolean isSpiedSauceAntarianFlatWalkerDisplayed = driver.findElement(spikedSauceAntarianFlatWalker).isDisplayed();
-
-        assertTrue(isSpiedSauceAntarianFlatWalkerDisplayed, "Ингридиент 'Соус с шипами Антарианского плоскоходца' не отображается после перехода в раздел Соусы!");
+        // Проверяем, что раздел Соусы стал активным
+        assertTrue(constructorSection.isSaucesTabActive(), "Раздел Соусы не стал активным после клика!");
     }
-
-
 
     @Test
     @Description("Тест для проверки перехода пользователя в раздел Начинки")
     public void shouldNavigateToToppingsSection(){
         // авторизуемся
         goToPersonalAccount();
-        // Переходим в раздел Начинки
+        // Сначала переходим в другой раздел (например, Булки), чтобы убедиться, что мы НЕ в разделе Начинки
+        constructorSection.bunsClick();
+        // Ждем, пока станет активным раздел Булки
+        waitHelper.waitForElementToBeVisibility(constructorSection.getKratornayaBun());
+        assertTrue(constructorSection.isBunsTabActive(), "Раздел Булки не стал активным!");
+        // Теперь переходим в раздел Начинки
         constructorSection.toppingsClick();
-        //Получаем из класса геттером ингридиент Мясо бессмертных моллюсков Protostomia
-        By meatOfImmortalShellfishProtostomia = constructorSection.getMeatOfImmortalShellfishProtostomia();
-        //Проверяем что мы перешли в раздел при помощи переменной которая определяет виден ли ингридиент
-        boolean isMeatOfImmortalShellfishProtostomiaDisplayed = driver.findElement(meatOfImmortalShellfishProtostomia).isDisplayed();
-
-        assertTrue(isMeatOfImmortalShellfishProtostomiaDisplayed, "Ингридиент 'Мясо бессмертных моллюсков Protostomia' не отображается после перехода в раздел Начинки!");
+        // Проверяем, что раздел Начинки стал активным
+        assertTrue(constructorSection.isToppingsTabActive(), "Раздел Начинки не стал активным после клика!");
     }
 
 
@@ -109,7 +105,7 @@ class ConstructorSectionTest {
         // Ждём появления кнопки "Оформить заказ" это значит мы в авторизованной зоне
         waitHelper.waitForElementToBeVisibility(checkoutButton);
     }
-    
+
 
     // метод для шага "Создание пользователя" через API
     @Step("Send POST request to /api/auth/register")

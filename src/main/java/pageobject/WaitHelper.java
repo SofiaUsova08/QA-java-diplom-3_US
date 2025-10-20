@@ -1,12 +1,13 @@
 package pageobject;
 
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.ElementClickInterceptedException;
 
 //класс для ожидания элементов на странице.
 public class WaitHelper {
@@ -25,6 +26,8 @@ public class WaitHelper {
 
     //Метод ожидает, пока элемент станет виден, и возвращает его
     public WebElement waitForElementToBeVisibility(By locator) {
-        return wait.until(ExpectedConditions.elementToBeClickable(locator));
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
+
+
 }
